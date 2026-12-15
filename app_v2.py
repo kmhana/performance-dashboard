@@ -4,6 +4,7 @@
 데이터: data/쇼핑몰_주문_데이터_확장.xlsx (원본 엑셀을 복사한 파일, 읽기만 함)
 """
 import math
+import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-DATA_PATH = Path(__file__).parent / "data" / "쇼핑몰_주문_데이터_확장.xlsx"
+DATA_PATH = next((p for p in (Path(__file__).parent / "data").glob("*.xlsx") if unicodedata.normalize("NFC", p.name) == "쇼핑몰_주문_데이터_확장.xlsx"), Path(__file__).parent / "data" / "쇼핑몰_주문_데이터_확장.xlsx")  # 한글 파일 이름이 NFD로 저장돼도 찾음
 
 # 목표 값 (기획안 5장)
 TARGET_OFFSEASON = 70.0   # 비수기 달성률(%)
